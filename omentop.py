@@ -655,7 +655,7 @@ def apply_with_privilege(
     cmd = self_command(changes)
     try:
         result = subprocess.run(
-            ["sudo", "-n", *cmd], capture_output=True, text=True, check=True
+            ["sudo", "-n", *cmd], capture_output=True, text=True
         )
     except FileNotFoundError:
         return False, "permission denied (no sudo available)"
@@ -669,7 +669,7 @@ def apply_with_privilege(
     curses.endwin()
     try:
         result = subprocess.run(
-            ["sudo", *cmd], capture_output=True, text=True, check=True
+            ["sudo", *cmd], capture_output=True, text=True
         )
     finally:
         curses.reset_prog_mode()

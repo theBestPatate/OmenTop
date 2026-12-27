@@ -63,6 +63,32 @@ make check            # py_compile + ruff + ty
 
 Or run `./omentop.py` directly.
 
+## Nix
+
+`package.nix` is the derivation, `flake.nix` exposes `packages.default`,
+`overlays.default` and a smoke check. With flakes, in a NixOS configuration:
+
+```nix
+{
+  inputs.omentop.url = "github:theBestPatate/OmenTop";
+
+  # in the module:
+  nixpkgs.overlays = [ inputs.omentop.overlays.default ];
+  environment.systemPackages = [ pkgs.omentop ];
+}
+```
+
+Without the overlay:
+
+```nix
+environment.systemPackages = [
+  inputs.omentop.packages.${pkgs.stdenv.hostPlatform.system}.default
+];
+```
+
+Ad hoc: `nix profile install github:theBestPatate/OmenTop`. Without flakes:
+`nix-build -E 'with import <nixpkgs> {}; callPackage ./package.nix {}'`.
+
 ## Usage
 
 ```sh
